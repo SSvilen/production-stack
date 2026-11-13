@@ -1413,6 +1413,10 @@
                                     }
                                 }
                             },
+                            "hostIPC": {
+                                "description": "Whether to share the host IPC namespace for this model's pods. Only applied when lmcacheConfig is not enabled.",
+                                "type": "boolean"
+                            },
                             "modelRevision": {
                                 "description": "Hugging Face model revision (branch, tag, or commit hash) to pin the model version",
                                 "type": "string"

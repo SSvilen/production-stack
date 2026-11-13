@@ -115,6 +115,9 @@ spec:
       hostIPC: true
       hostPID: true
       {{- end }}
+      {{- if and $modelSpec.hostIPC (not (and $modelSpec.lmcacheConfig $modelSpec.lmcacheConfig.enabled)) }}
+      hostIPC: true
+      {{- end }}
       hostname: "{{ $.Release.Name }}-{{ $modelSpec.name }}-{{ $.Chart.Name }}"
       subdomain: "{{ $.Release.Name }}-{{ $modelSpec.name }}-engine-service"
       containers:
